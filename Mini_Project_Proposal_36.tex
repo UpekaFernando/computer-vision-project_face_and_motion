@@ -1,0 +1,347 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+% Formatting
+\setstretch{1.15}
+\titleformat{\section}{\large\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{1em}{}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\usepackage{cite}
+
+%----------------------------------------
+\begin{document}
+
+% --------- First Page (Cover Page) ---------
+\begin{titlepage}
+    \centering
+    \includegraphics[width=3cm]{Logo.jpeg}\par\vspace{1cm} % <-- Add your logo file (logo.png)
+    {\LARGE \textbf{Department of Electrical and Information Engineering}}\\[0.4cm]
+    {\Large \textbf{University of Ruhuna}}\\[1.5cm]
+    {\Large \textbf{Mini Project Proposal}}\\[0.2cm]
+    {\large \textbf{Image Processing and Computer Vision}}\\[0.2cm]
+    {\large \textbf{EC6206}}\\[1.5cm]
+    
+   % Centered student and project info
+    {\large \textbf{Intelligent Security and Surveillance System with Real-Time Face and Motion Detection}}\\[0.8cm]
+    {\large \textbf{Fernando W.U.K }}\\[0.4cm]
+    {\large \textbf{Nandirathna N.B.A.H}}\\[0.4cm]
+    {\large \textbf{Ranaweera K.K.P.M}}\\[0.4cm]
+    {\large \textbf{Weerasinghe W.M.L.V}}\\[2cm]
+    {\large \textbf{15/02/2026}}\\[2cm]
+    
+    
+    
+
+    \vfill
+    Department of Computer Engineering\\
+    University of Ruhuna\\[0.5cm]
+    \vfill
+    
+\end{titlepage}
+% --------- Table of Contents (Clickable) ---------
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Contents}
+\label{contents}
+\tableofcontents
+\clearpage
+
+% --------- Sections ---------
+
+\section{Problem Statement}
+
+Conventional surveillance systems depend heavily on continuous human monitoring and are often ineffective in detecting security threats in real time, resulting in delayed responses to critical incidents. Monitoring video feeds manually is a grueling task that inevitably leads to human error, especially when operators face the fatigue of 24/7 surveillance across dozens of screens. Beyond the human element, traditional systems are often "noisy"  they trigger constant false alarms for shadows or animals while potentially missing a real intruder. These inefficiencies don't just drive up costs; they leave critical security gaps. This project introduces an automated framework that solves these issues by combining face and motion detection. By filtering out irrelevant movement and identifying specific individuals in real-time, the system provides a more reliable, cost-effective way to secure residential and commercial spaces without the need for constant human oversight \cite{viola2001rapid, barnich2011vibe, kim2018deep}.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\newpage
+\section{Objectives }
+The main objectives of this mini project are:
+
+\begin{enumerate}
+    \item Develop a real-time face detection module which is capable of identifying and tracking human faces in surveillance video feeds with high accuracy.
+    
+    \item Implement robust motion detection algorithms to identify movement patterns and differentiate between relevant security threats and irrelevant environmental changes.
+    
+    \item Integrate face detection and motion detection modules into a unique surveillance system which provides comprehensive security monitoring.
+    
+    \item Design and implement an intelligent and quality alert system that notifies security personnel of suspicious activities with minimal false positives.
+    
+    \item Achieve detection accuracy exceeding 85\% for both face and motion detection while maintaining live  processing capabilities (minimum 15 FPS).
+    
+    \item Develop a user-friendly interface for live monitoring, event logging, and system configuration to facilitate ease of operation.
+    
+    \item Validate the current  system performance using diverse test scenarios including different lighting conditions, camera angles, and environmental factors.
+    
+    \item Ensure the system is scalable and adaptable for deployment in different types of security environments including residential, commercial, and institutional settings.
+\end{enumerate}
+
+\hyperref[contents]{\small Back to Table of Contents}
+\newpage
+\section{Literature Review }
+
+In this field of intelligent surveillance systems has evolved significantly over the past two decades, with various attemps were proposed for face detection, motion detection, and integrated security solutions. This section reviews key works that have shaped current understanding and identifies gaps that our project aims to address.
+
+\subsection{Face Detection Approaches}
+
+\textbf{Viola-Jones Face Detection Framework:} The groundbreaking work by Viola and Jones (2001) \cite{viola2001rapid} introduced a real-time face detection method using Haar-like features and AdaBoost classifier with a cascade structure. This approach achieved remarkable detection rates of around 95\% with low false positive rates while maintaining real-time performance. The method works by rapidly scanning images at multiple scales using integral images for efficient feature computation. However, this approach has limitations including sensitivity to lighting variations, poor performance with non-frontal faces, and difficulty handling occluded faces. The method also struggles with different ethnic features and requires extensive training data for robust performance.
+
+\textbf{Deep Learning-Based Face Detection:} Zhang et al. (2016) \cite{zhang2016joint} proposed Multi-Task Cascaded Convolutional Networks (MTCNN) that simultaneously performs face detection and facial landmark localization. This deep learning approach achieves superior accuracy (over 95\%) compared to traditional methods and handles various face orientations, scales, and occlusions more effectively. The cascaded CNN architecture progressively refines candidate windows, eliminating false positives at each stage. While highly accurate, the computational requirements are substantial, potentially limiting real-time performance on resource-constrained systems. More recent YOLO-based approaches \cite{redmon2016you} offer faster inference but require significant GPU resources for training and deployment.
+
+\subsection{Motion Detection Techniques}
+
+\textbf{Background Subtraction Methods:} Barnich and Van Droogenbroeck (2011) \cite{barnich2011vibe} developed ViBe (Visual Background Extractor), a sophisticated background subtraction algorithm that maintains a model of the background and identifies pixels that deviate significantly from this model. Their approach is particularly effective at handling gradual illumination changes, camera jitter, and dynamic backgrounds like swaying trees. The method achieves detection rates around 85-90\% in controlled environments. However, background subtraction methods face challenges with sudden illumination changes (clouds, switching lights), shadows that can be mistakenly identified as moving objects, and require careful parameter tuning for different environments. Additionally, these methods struggle in crowded scenes where continuous motion makes background modeling difficult.
+
+\textbf{Optical Flow Techniques:} Lucas and Kanade's optical flow method \cite{lucas1981iterative} and its variants track motion by analyzing the apparent motion of brightness patterns in consecutive frames. Farneback (2003) \cite{farneback2003two} proposed a dense optical flow algorithm that computes motion vectors for all pixels, providing detailed motion information. These methods excel at detecting subtle movements and tracking object trajectories. However, optical flow is computationally expensive, sensitive to noise, and assumes brightness constancy which often fails in real-world scenarios with lighting variations. The dense computation makes real-time processing challenging without hardware acceleration.
+
+\subsection{Integrated Surveillance Systems}
+
+\textbf{Deep Learning for Smart Surveillance:} Kim et al. (2018) \cite{kim2018deep} presented a comprehensive deep learning-based surveillance system combining object detection (using Faster R-CNN), tracking, and behavior analysis. Their system achieved 92\% accuracy in detecting suspicious activities in public spaces. The integration of multiple neural networks enabled sophisticated scene understanding including crowd analysis, loitering detection, and abandoned object identification. While powerful, such systems require extensive labeled training data, significant computational resources (high-end GPUs), and complex deployment infrastructure. The black-box nature of deep learning also makes debugging and system refinement challenging.
+
+\textbf{Hybrid Classical-Deep Learning Approaches:} Recent work by Zhang et al. (2020) \cite{zhang2020hybrid} proposed hybrid systems combining classical computer vision (for motion detection) with deep learning (for recognition tasks). This approach balances accuracy and computational efficiency, achieving 88\% detection accuracy while maintaining 20+ FPS on standard hardware. The hybrid architecture leverages the speed of classical algorithms for initial filtering and the accuracy of deep learning for final classification. However, maintaining and debugging two different paradigms increases system complexity.
+
+\textbf{Edge-based Surveillance Systems:} Ullah et al. (2019) \cite{ullah2019action} developed lightweight surveillance systems deployable on edge devices like Raspberry Pi and NVIDIA Jetson. Their work demonstrated that optimized algorithms and model compression techniques can enable real-time processing on resource-constrained hardware. While enabling distributed surveillance networks, edge systems face limitations in handling high-resolution video streams and complex multi-object scenarios.
+
+\subsection{Research Gaps and Our Contribution}
+
+Despite significant advances, present surveillance systems have several significant limitations that our project addresses:
+
+\begin{itemize}
+    \item \textbf{False Alarm Reduction:} Many systems generate excessive false positives from environmental factors. Our project implements intelligent filtering combining face verification with motion patterns to reduce false alarms.
+    
+    \item \textbf{Computational Efficiency:} Deep learning systems require expensive GPU hardware. We propose an optimized hybrid approach using efficient classical algorithms (Haar Cascades, MOG2) suitable for deployment on standard computers while maintaining acceptable accuracy.
+    
+    \item \textbf{Practical Deployment:} Many research systems remain theoretical or require complex infrastructure. Our system focuses on practical deployment with simple setup, clear documentation, and user-friendly interfaces suitable for small-to-medium scale applications.
+    
+    \item \textbf{Integration and Modularity:} Existing systems often tightly couple detection and recognition components. Our modular architecture allows independent optimization and upgrading of face detection and motion detection modules.
+\end{itemize}
+
+Our project synthesizes best practices from classical and modern approaches to create a balanced system that prioritizes reliability, efficiency, and practical usability over absolute accuracy, making it suitable for real-world deployment in resource-constrained environments.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\newpage
+\section{Methodology }
+
+This section details the comprehensive approach for developing the intelligent security and surveillance system. The methodology encompasses system architecture design, algorithm selection, implementation strategy, and evaluation procedures.
+
+\subsection{System Architecture}
+
+The proposed surveillance system follows a modular pipeline architecture consisting of six main stages:
+
+\begin{enumerate}
+    \item \textbf{Video Acquisition Module:} Captures video streams from webcams or IP cameras at 30 FPS with resolution 640×480 or higher.
+    
+    \item \textbf{Preprocessing Module:} Performs frame extraction, noise reduction, and resolution normalization.
+    
+    \item \textbf{Face Detection Module:} Identifies and localizes human faces in each frame.
+    
+    \item \textbf{Motion Detection Module:} Detects movement patterns and regions of interest.
+    
+    \item \textbf{Decision Logic Module:} Analyzes detection results to classify events as normal or suspicious.
+    
+    \item \textbf{Alert and Logging Module:} Generates notifications and maintains event logs with timestamps and captured frames.
+\end{enumerate}
+
+This modular design enables independent testing and optimization of each component, facilitating maintenance and future enhancements.
+
+\subsection{Development Tools and Frameworks}
+
+The system will be implemented using the following technologies:
+
+\begin{itemize}
+    \item \textbf{Programming Language:} Python 3.8+ for its extensive computer vision libraries and rapid prototyping capabilities.
+    
+    \item \textbf{Computer Vision Library:} OpenCV 4.x provides comprehensive image processing functions including face detection cascades, background subtraction algorithms, and morphological operations.
+    
+    \item \textbf{Numerical Computing:} NumPy for efficient array operations and mathematical computations essential for image processing.
+    
+    \item \textbf{GUI Development:} Tkinter or PyQt for creating the user interface for monitoring and configuration.
+    
+    \item \textbf{Optional Deep Learning:} TensorFlow/Keras or PyTorch if advanced face recognition features are implemented.
+\end{itemize}
+
+\subsection{Face Detection Implementation}
+
+\textbf{Primary Approach - Haar Cascade Classifier:}
+
+We will implement face detection using OpenCV's pre-trained Haar Cascade classifiers \cite{viola2001rapid}. The detection process involves:
+
+\begin{enumerate}
+    \item \textbf{Grayscale Conversion:} Convert input RGB frames to grayscale to reduce computational complexity and normalize color variations.
+    
+    \item \textbf{Histogram Equalization:} Apply adaptive histogram equalization (CLAHE) to enhance contrast and improve detection under varying illumination conditions.
+    
+    \item \textbf{Multi-scale Detection:} Use pyramid approach scanning the image at multiple scales (scale factor 1.1) to detect faces of different sizes.
+    
+    \item \textbf{Cascade Classification:} Apply the cascade of boosted classifiers that progressively eliminates negative regions, focusing computation on promising face candidates.
+    
+    \item \textbf{Non-Maximum Suppression:} Merge overlapping detections using a minimum neighbors threshold (typically 5) to eliminate false positives.
+\end{enumerate}
+
+\textbf{Alternative Approach - Deep Learning (MTCNN):}
+
+For enhanced accuracy in challenging conditions, we may implement MTCNN as an alternative:
+
+\begin{enumerate}
+    \item \textbf{Proposal Network (P-Net):} Rapidly generates candidate face bounding boxes.
+    \item \textbf{Refine Network (R-Net):} Refines candidate boxes and rejects false positives.
+    \item \textbf{Output Network (O-Net):} Provides final face bounding boxes and facial landmark points.
+\end{enumerate}
+
+The system will support switching between Haar Cascade (faster, lower accuracy) and MTCNN (slower, higher accuracy) based on deployment requirements.
+
+\subsection{Motion Detection Implementation}
+
+\textbf{Primary Method - Background Subtraction (MOG2):}
+
+We implement Gaussian Mixture Model-based background subtraction \cite{zivkovic2004improved}:
+
+\begin{enumerate}
+    \item \textbf{Background Model Initialization:} Create initial background model from first 100-200 frames, modeling each pixel as a mixture of Gaussian distributions.
+    
+    \item \textbf{Foreground Detection:} Compare incoming frames against background model. Pixels significantly different from the model are classified as foreground (moving objects).
+    
+    \item \textbf{Adaptive Model Update:} Continuously update background model with learning rate $\alpha$=0.01 to adapt to gradual environmental changes (lighting, moved objects).
+    
+    \item \textbf{Shadow Detection:} MOG2's built-in shadow detection (detecting darker regions with similar chromaticity) reduces false positives from shadows.
+\end{enumerate}
+
+\textbf{Complementary Method - Frame Differencing:}
+
+For simpler scenarios or as fallback:
+
+\begin{enumerate}
+    \item \textbf{Absolute Difference:} Compute pixel-wise absolute difference between consecutive frames: $D(x,y,t) = |I(x,y,t) - I(x,y,t-1)|$
+    
+    \item \textbf{Thresholding:} Apply adaptive threshold to difference image to create binary motion mask.
+    
+    \item \textbf{Morphological Operations:} Apply erosion (remove noise) followed by dilation (fill gaps) to clean motion mask.
+\end{enumerate}
+
+\subsection{Preprocessing and Enhancement}
+
+\begin{enumerate}
+    \item \textbf{Gaussian Blur:} Apply 5×5 Gaussian filter to reduce high-frequency noise before processing.
+    
+    \item \textbf{Morphological Operations:} 
+    \begin{itemize}
+        \item Erosion: Remove small false positive regions (kernel size 3×3)
+        \item Dilation: Fill holes in detected regions (kernel size 5×5)
+        \item Opening: Remove noise while preserving shape
+        \item Closing: Fill internal holes in detected objects
+    \end{itemize}
+    
+    \item \textbf{Contour Detection:} Extract connected components from binary motion masks to identify distinct moving objects and calculate bounding boxes.
+\end{enumerate}
+
+\subsection{Integration and Decision Logic}
+
+The system integrates face and motion detection through intelligent correlation:
+
+\begin{enumerate}
+    \item \textbf{Region of Interest (ROI) Extraction:} Motion detection identifies areas with activity. Face detection is applied to these ROIs to reduce computational load.
+    
+    \item \textbf{Event Classification:} 
+    \begin{itemize}
+        \item \textit{Normal Event:} Face detected in motion region during permitted hours
+        \item \textit{Suspicious Event:} Motion without face (potential intruder with covered face), or unauthorized face, or activity during restricted hours
+        \item \textit{False Alarm:} Small motion regions (area < threshold) filtered as noise
+    \end{itemize}
+    
+    \item \textbf{Temporal Consistency:} Track detections across frames using simple tracking (centroid matching) to avoid triggering alerts for same person repeatedly.
+    
+    \item \textbf{Alert Generation:} When suspicious event persists for N consecutive frames (typically 30 frames = 1 second), trigger alert with captured frame and timestamp.
+\end{enumerate}
+
+\subsection{User Interface Design}
+
+The GUI will provide:
+
+\begin{enumerate}
+    \item \textbf{Live View:} Real-time video display with bounding boxes around detected faces and motion regions
+    \item \textbf{Alert Panel:} Chronological list of security events with thumbnails
+    \item \textbf{Configuration:} Adjustable sensitivity, detection thresholds, and alert preferences
+    \item \textbf{Recording:} Option to save video clips when events occur
+\end{enumerate}
+
+\subsection{Testing and Evaluation Methodology}
+
+System performance will be evaluated using:
+
+\begin{enumerate}
+    \item \textbf{Detection Metrics:} Precision, Recall, F1-Score, and False Positive Rate calculated from test datasets.
+    
+    \item \textbf{Performance Metrics:} Processing speed (FPS), latency, and resource utilization (CPU, memory).
+    
+    \item \textbf{Test Scenarios:} 
+    \begin{itemize}
+        \item Varying lighting conditions (bright, dim, night)
+        \item Different camera angles and distances
+        \item Multiple people simultaneously
+        \item Occlusions (partial face visibility)
+        \item Environmental motion (trees, curtains)
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Implementation Timeline}
+
+\begin{enumerate}
+    \item \textbf{Week 1-2:} Setup development environment, implement basic video capture and preprocessing
+    \item \textbf{Week 3:} Implement and test face detection module
+    \item \textbf{Week 4:} Implement and test motion detection module  
+    \item \textbf{Week 5:} Integrate modules, develop decision logic and alert system
+    \item \textbf{Week 6:} Build GUI, conduct testing, optimize performance
+    \item \textbf{Week 7:} Final testing, documentation, prepare demonstration
+\end{enumerate}
+
+This comprehensive methodology ensures systematic development of a robust surveillance system while maintaining flexibility for adjustments based on testing results.
+
+\hyperref[contents]{\small Back to Table of Contents}
+
+\newpage
+\section{Dataset / Data Collection}
+
+The project uses both public datasets and custom-collected data. For face detection training and testing, we will use WIDER FACE dataset (32,203 images with varied poses, scales, occlusions) and Labeled Faces in the Wild (LFW) dataset. For motion detection evaluation, we will use the UCSD Pedestrian Dataset and CDnet2014 benchmark containing diverse surveillance scenarios. Additionally, we will collect custom surveillance footage (approximately 2-3 hours) from various indoor/outdoor locations using standard webcams, capturing different lighting conditions, camera angles, and activity levels. All custom data collection will strictly adhere to privacy guidelines with informed consent from participants, face anonymization for non-participants, and secure data storage with access controls.
+
+\hyperref[contents]{\small Back to Table of Contents}
+\newpage
+\section{Expected Outcomes }
+
+The project will deliver the following outcomes:
+
+\begin{itemize}
+    \item \textbf{Functional Prototype:} Working surveillance system with real-time face and motion detection capabilities demonstrated through live demo video.
+    
+    \item \textbf{Performance Metrics:} Face detection accuracy greater than 85\%, motion detection accuracy greater than 80\%, real-time processing at 15+ FPS, false positive rate less than 10\%.
+    
+    \item \textbf{Source Code:} Complete, well-documented Python codebase hosted on GitHub with installation instructions and user manual.
+    
+    \item \textbf{Alert System:} Functional notification system with event logging, timestamp recording, and snapshot capture.
+    
+    \item \textbf{User Interface:} Intuitive GUI for live monitoring, playback, and system configuration.
+    
+    \item \textbf{Technical Documentation:} Comprehensive report including methodology, results analysis, and deployment guidelines.
+    
+    \item \textbf{Presentation:} Professional slide deck and demonstration video showcasing system capabilities and performance.
+\end{itemize}
+
+\hyperref[contents]{\small Back to Table of Contents}
+\newpage
+\section{Percentage of Image Processing \& Computer Vision Involvement}
+
+This project satisfies the minimum 65\% requirement with 100\% focus on image processing and computer vision components. The breakdown includes: (1) Image Preprocessing (10\%) - frame extraction, grayscale conversion, noise filtering, histogram equalization; (2) Face Detection (30\%) - Haar Cascade classification, feature extraction, multi-scale detection using OpenCV; (3) Motion Detection (30\%) - background subtraction using MOG2 algorithm, frame differencing, foreground segmentation; (4) Post-processing (15\%) - morphological operations, contour detection, region analysis; (5) Integration \& Decision Logic (15\%) - ROI extraction, event classification, temporal tracking. All components utilize core computer vision techniques including feature detection, pattern recognition, and object tracking with no external API dependencies for detection tasks. Tools: OpenCV for all CV operations, NumPy for image array manipulations.
+
+
+\hyperref[contents]{\small Back to Table of Contents}
+\newpage
+
+\bibliographystyle{ieeetr} 
+\bibliography{references}
+A minimum of ten (10) references must be included in the References section.
+
+
+\end{document}
